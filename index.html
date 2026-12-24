@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Felipe L. Cubas, MD | APCPSFL</title>
   <style>
     :root {
-      --navy: #0b2c4a;
-      --blue: #155e75;
-      --teal: #0f766e;
-      --light-bg: #f4f7fa;
-      --white: #ffffff;
-      --text: #1e293b;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --bg: #f5f7f8;
+      --surface: #ffffff;
+      --ink: #16222a;
+      --muted: #4b5d67;
+      --accent: #115e67;
+      --accent-dark: #0b434a;
+      --accent-soft: #eaf4f5;
+      --border: #dfe7ea;
+      --shadow: 0 10px 28px rgba(22, 34, 42, 0.06);
     }
 
     * {
@@ -22,11 +23,15 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--white);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
     }
 
     a {
@@ -34,16 +39,16 @@
       text-decoration: none;
     }
 
-    /* Top Contact Bar */
+    /* Top Bar */
     .topbar {
-      background: var(--navy);
-      color: var(--white);
-      font-size: 0.9rem;
-      padding: 0.6rem 1.5rem;
+      background: var(--accent-dark);
+      color: #ffffff;
+      font-size: 0.88rem;
+      padding: 0.55rem 1.25rem;
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -52,24 +57,19 @@
       gap: 0.5rem;
     }
 
-    .topbar a {
-      font-weight: 600;
-      color: #e0f2fe;
-    }
-
-    /* Main Navigation */
+    /* Navigation */
     nav {
-      background: var(--white);
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
     }
 
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.95rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -78,459 +78,489 @@
     }
 
     .brand {
-      font-size: 1.25rem;
       font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: 1.15rem;
+      color: var(--ink);
     }
 
     .brand span {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--teal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      color: var(--accent);
     }
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
       align-items: center;
-      font-size: 0.95rem;
-      font-weight: 500;
+      gap: 1.35rem;
+      font-size: 0.92rem;
       color: var(--muted);
+      font-weight: 500;
     }
 
     .nav-links a:hover {
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .btn {
       display: inline-block;
-      background: var(--teal);
-      color: var(--white) !important;
-      padding: 0.65rem 1.35rem;
-      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
       font-weight: 600;
-      transition: background 0.2s ease;
+      font-size: 0.92rem;
     }
 
     .btn:hover {
-      background: #0d625c;
+      background: var(--accent-dark);
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 2px solid var(--white);
-      color: var(--white) !important;
+    .btn-light {
+      background: #ffffff;
+      color: var(--accent-dark) !important;
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .btn-light:hover {
+      background: var(--accent-soft);
     }
 
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-      color: var(--white);
-      padding: 4rem 1.5rem;
-    }
-
-    .hero-inner {
-      max-width: 1120px;
+    /* Layout Container */
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Lead Section: Dr. Cubas & Hours First */
+    .lead-section {
+      padding: 2.25rem 0 1.5rem;
+    }
+
+    .lead-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .doctor-banner {
+      background: linear-gradient(145deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.5rem;
       align-items: center;
     }
 
-    .hero h1 {
-      font-size: 2.5rem;
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .doctor-banner h1 {
+      font-size: 2.05rem;
       line-height: 1.18;
-      margin-bottom: 1rem;
-      font-weight: 700;
+      margin-bottom: 0.65rem;
     }
 
-    .hero p {
-      font-size: 1.1rem;
-      color: #e2e8f0;
-      margin-bottom: 1.75rem;
-      max-width: 560px;
+    .doctor-banner p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
     }
 
-    .hero-actions {
+    .doctor-actions {
       display: flex;
-      gap: 1rem;
       flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
     }
 
-    .hero-photo {
-      text-align: center;
-    }
-
-    .hero-photo img {
+    .doctor-photo img {
       width: 100%;
-      max-width: 340px;
-      height: 390px;
+      height: 265px;
       object-fit: cover;
       border-radius: 12px;
-      border: 4px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      display: block;
     }
 
-    /* Shared Section Styles */
-    section {
-      padding: 4rem 1.5rem;
-    }
-
-    .section-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .section-alt {
-      background: var(--light-bg);
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 2.75rem;
-    }
-
-    .section-header h2 {
-      font-size: 2rem;
-      color: var(--navy);
-      margin-bottom: 0.6rem;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-
-    /* About Grid */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .about-card {
-      background: var(--white);
+    .hours-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      border-radius: 16px;
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .about-card h3 {
-      color: var(--navy);
+    .hours-card h2 {
       font-size: 1.35rem;
-      margin-bottom: 0.75rem;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
     }
 
-    .about-card p {
+    .hours-sub {
       color: var(--muted);
+      font-size: 0.9rem;
       margin-bottom: 1rem;
     }
 
-    .highlights {
+    .hours-list {
       list-style: none;
-      margin-top: 1rem;
+      margin-bottom: 1.25rem;
     }
 
-    .highlights li {
-      padding: 0.45rem 0;
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
       border-bottom: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 500;
+      font-size: 0.93rem;
     }
 
-    .highlights li:last-child {
+    .hours-list li:last-child {
       border-bottom: none;
     }
 
-    /* Services / Patient Focus Cards */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
+    .hours-list strong {
+      color: var(--ink);
     }
 
-    .service-card {
-      background: var(--white);
+    .hours-list span {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .hours-foot {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 1.75rem 0;
+    }
+
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--teal);
-      border-radius: 8px;
-      padding: 1.75rem;
+      border-radius: 16px;
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
     }
 
-    .service-card h3 {
-      color: var(--navy);
-      margin-bottom: 0.6rem;
-      font-size: 1.15rem;
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
     }
 
-    .service-card p {
+    .section-desc {
       color: var(--muted);
       font-size: 0.96rem;
+      margin-bottom: 1.35rem;
     }
 
-    /* Real Office Gallery */
-    .gallery-grid {
+    /* Care & Services */
+    .care-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
     }
 
-    .gallery-item {
-      background: var(--white);
+    .care-item {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border-radius: 12px;
+      padding: 1.25rem;
     }
 
-    .gallery-item img {
+    .care-item h3 {
+      font-size: 1.05rem;
+      color: var(--accent-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .care-item p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Office Photos */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .photo-card img {
       width: 100%;
-      height: 300px;
+      height: 275px;
       object-fit: cover;
       display: block;
     }
 
-    .gallery-caption {
-      padding: 1rem 1.25rem;
+    .photo-label {
+      padding: 0.85rem 1rem;
       font-weight: 600;
-      color: var(--navy);
-      font-size: 0.98rem;
+      font-size: 0.94rem;
+      color: var(--ink);
     }
 
-    /* Contact Cards */
-    .contact-grid {
+    /* Address & Map */
+    .location-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 1.5rem;
+      align-items: stretch;
     }
 
-    .contact-card {
-      background: var(--white);
+    .address-box {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-      text-align: center;
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
-    .contact-card h3 {
-      color: var(--navy);
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+    .address-box h3 {
+      color: var(--accent-dark);
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
     }
 
-    .contact-card p {
-      color: var(--muted);
-      font-size: 0.98rem;
+    .address-box p {
+      color: var(--ink);
+      font-size: 0.96rem;
     }
 
-    .phone-link {
-      color: var(--teal);
-      font-size: 1.2rem;
-      font-weight: 700;
+    .map-frame {
+      width: 100%;
+      min-height: 310px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
-    /* Footer */
     footer {
-      background: var(--navy);
-      color: #cbd5e1;
       text-align: center;
-      padding: 2.25rem 1.5rem;
-      font-size: 0.92rem;
+      padding: 2rem 1.25rem 2.75rem;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
     footer strong {
-      color: var(--white);
+      color: var(--ink);
     }
 
-    /* Mobile Layout */
-    @media (max-width: 768px) {
-      .hero-inner,
-      .about-grid {
+    @media (max-width: 900px) {
+      .lead-grid,
+      .doctor-banner,
+      .care-grid,
+      .photos-grid,
+      .location-grid {
         grid-template-columns: 1fr;
-        text-align: center;
       }
 
-      .hero p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero h1 {
-        font-size: 2rem;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
+      .doctor-photo img {
+        max-height: 320px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Utility Bar -->
   <div class="topbar">
     <div class="topbar-inner">
-      <span>Accepting Appointments • Personalized Medical Care</span>
-      <a href="tel:9544048955">Call Office: (954) 404-8955</a>
+      <span>APCPSFL • 17011 Pines Blvd, Pembroke Pines, FL 33027</span>
+      <a href="tel:9544048955">Phone: (954) 404-8955</a>
     </div>
   </div>
 
-  <!-- Navigation -->
   <nav>
     <div class="nav-inner">
-      <div class="brand">
+      <a class="brand" href="#top">
         Dr. Felipe L. Cubas, MD
         <span>APCPSFL</span>
-      </div>
+      </a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#office">Our Office</a>
-        <a href="#contact">Contact</a>
+        <a href="#hours">Hours</a>
+        <a href="#care">Care</a>
+        <a href="#office">Office</a>
+        <a href="#location">Location</a>
         <a class="btn" href="tel:9544048955">Call (954) 404-8955</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="hero-inner">
-      <div>
-        <h1>Dr. Felipe L. Cubas, MD</h1>
-        <p>
-          Dedicated, compassionate medical care focused on your health, comfort,
-          and long-term well-being. Contact our office today to schedule your visit.
+  <!-- Dr. Cubas & Hours First -->
+  <div id="top" class="lead-section">
+    <div class="container">
+      <div class="lead-grid">
+        <header class="doctor-banner">
+          <div>
+            <span class="eyebrow">APCPSFL • Pembroke Pines, FL</span>
+            <h1>Dr. Felipe L. Cubas, MD</h1>
+            <p>
+              Attentive, patient-focused medical care in Pembroke Pines. Call our
+              office directly to schedule a visit or speak with our team.
+            </p>
+            <div class="doctor-actions">
+              <a class="btn btn-light" href="tel:9544048955">Call (954) 404-8955</a>
+              <a class="btn" href="#location">View Map & Address</a>
+            </div>
+          </div>
+          <div class="doctor-photo">
+            <img src="doctor.jpg" alt="Dr. Felipe L. Cubas, MD">
+          </div>
+        </header>
+
+        <aside id="hours" class="hours-card">
+          <div>
+            <h2>Office Hours</h2>
+            <p class="hours-sub">Weekly schedule at our Pembroke Pines clinic</p>
+            <ul class="hours-list">
+              <li><strong>Monday</strong><span>9:00 AM – 6:00 PM</span></li>
+              <li><strong>Tuesday</strong><span>9:00 AM – 6:00 PM</span></li>
+              <li><strong>Wednesday</strong><span>12:00 PM – 8:00 PM</span></li>
+              <li><strong>Thursday</strong><span>9:00 AM – 6:00 PM</span></li>
+              <li><strong>Friday</strong><span>9:00 AM – 6:00 PM</span></li>
+            </ul>
+          </div>
+          <div class="hours-foot">
+            Direct Line: <a href="tel:9544048955">(954) 404-8955</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Care Overview -->
+  <section id="care" class="block">
+    <div class="container">
+      <div class="card">
+        <h2 class="section-title">Patient Care</h2>
+        <p class="section-desc">
+          Personalized medical attention with Dr. Felipe L. Cubas, MD at APCPSFL.
         </p>
-        <div class="hero-actions">
-          <a class="btn" href="tel:9544048955">Schedule: (954) 404-8955</a>
-          <a class="btn btn-outline" href="#office">View Our Office</a>
+        <div class="care-grid">
+          <div class="care-item">
+            <h3>Consultations</h3>
+            <p>One-on-one medical evaluations focused on listening carefully and addressing your concerns.</p>
+          </div>
+          <div class="care-item">
+            <h3>Follow-Up Care</h3>
+            <p>Ongoing support and clear care plans tailored to your health needs over time.</p>
+          </div>
+          <div class="care-item">
+            <h3>Convenient Scheduling</h3>
+            <p>Extended Wednesday evening hours until 8:00 PM alongside weekday appointments.</p>
+          </div>
         </div>
       </div>
-      <div class="hero-photo">
-        <!-- Real photo from your GitHub repository -->
-        <img src="doctor.jpg" alt="Dr. Felipe L. Cubas, MD">
-      </div>
     </div>
-  </header>
+  </section>
 
-  <!-- About Section -->
-  <section id="about">
-    <div class="section-inner about-grid">
-      <div class="about-card">
-        <h3>Meet Dr. Felipe L. Cubas, MD</h3>
-        <p>
-          At APCPSFL, Dr. Felipe L. Cubas, MD is committed to delivering attentive,
-          evidence-based care in a welcoming clinical setting.
+  <!-- Office Photos -->
+  <section id="office" class="block">
+    <div class="container">
+      <div class="card">
+        <h2 class="section-title">Inside Our Clinic</h2>
+        <p class="section-desc">
+          Photos from our Pembroke Pines practice.
         </p>
-        <p>
-          Every patient receives individualized attention and clear guidance so you
-          can feel informed and confident in your care plan.
+        <div class="photos-grid">
+          <div class="photo-card">
+            <img src="office.jpg" alt="APCPSFL office exterior and entrance">
+            <div class="photo-label">APCPSFL Office</div>
+          </div>
+          <div class="photo-card">
+            <img src="ROOM.jpg" alt="APCPSFL patient care room">
+            <div class="photo-label">Patient Room</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Address & Google Map -->
+  <section id="location" class="block">
+    <div class="container">
+      <div class="card">
+        <h2 class="section-title">Address & Directions</h2>
+        <p class="section-desc">
+          Visit Dr. Felipe L. Cubas, MD in Pembroke Pines, Florida.
         </p>
-        <ul class="highlights">
-          <li>Physician: Dr. Felipe L. Cubas, MD</li>
-          <li>Practice: APCPSFL</li>
-          <li>Direct Office Line: (954) 404-8955</li>
-        </ul>
-      </div>
-      <div class="gallery-item">
-        <!-- Real office photo from your GitHub repository -->
-        <img src="office.jpg" alt="APCPSFL Office">
-        <div class="gallery-caption">APCPSFL Clinical Facility</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section id="services" class="section-alt">
-    <div class="section-inner">
-      <div class="section-header">
-        <h2>Patient-Centered Care</h2>
-        <p>Replace or customize these cards anytime with your exact list of specialties and treatments.</p>
-      </div>
-      <div class="services-grid">
-        <div class="service-card">
-          <h3>Consultations & Evaluations</h3>
-          <p>Thorough one-on-one medical evaluations tailored to your individual health history and goals.</p>
-        </div>
-        <div class="service-card">
-          <h3>Ongoing Care & Follow-Ups</h3>
-          <p>Consistent monitoring and personalized treatment plans designed to support lasting health.</p>
-        </div>
-        <div class="service-card">
-          <h3>Direct Patient Support</h3>
-          <p>Clear communication and responsive scheduling. Call our team directly at (954) 404-8955.</p>
+        <div class="location-grid">
+          <div class="address-box">
+            <div>
+              <h3>Clinic Address</h3>
+              <p>
+                17011 Pines Blvd<br>
+                Pembroke Pines, FL 33027
+              </p>
+            </div>
+            <div>
+              <h3>Phone</h3>
+              <p><a href="tel:9544048955">(954) 404-8955</a></p>
+            </div>
+            <div>
+              <h3>Hours</h3>
+              <p>
+                Mon, Tue, Thu, Fri: 9:00 AM – 6:00 PM<br>
+                Wednesday: 12:00 PM – 8:00 PM
+              </p>
+            </div>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Map to 17011 Pines Blvd, Pembroke Pines, FL 33027"
+            src="https://www.google.com/maps?q=17011+Pines+Blvd,+Pembroke+Pines,+FL+33027&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Real Office Gallery -->
-  <section id="office">
-    <div class="section-inner">
-      <div class="section-header">
-        <h2>Our Office</h2>
-        <p>Actual photos of our clinic location and patient rooms—no stock or AI-generated images.</p>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="office.jpg" alt="APCPSFL Office Location">
-          <div class="gallery-caption">Our Location</div>
-        </div>
-        <div class="gallery-item">
-          <img src="ROOM.jpg" alt="APCPSFL Patient Room">
-          <div class="gallery-caption">Patient Care Room</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section-alt">
-    <div class="section-inner">
-      <div class="section-header">
-        <h2>Contact & Appointments</h2>
-        <p>Reach out to our office team directly by phone to book or confirm an appointment.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>Phone</h3>
-          <p><a class="phone-link" href="tel:9544048955">(954) 404-8955</a></p>
-        </div>
-        <div class="contact-card">
-          <h3>Address</h3>
-          <p>[Add Street Address]<br>[City, FL ZIP]</p>
-        </div>
-        <div class="contact-card">
-          <h3>Office Hours</h3>
-          <p>[Mon–Fri: 9:00 AM – 5:00 PM]</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
-    <p><strong>Dr. Felipe L. Cubas, MD</strong> • APCPSFL</p>
-    <p>Appointments & Inquiries: <a href="tel:9544048955">(954) 404-8955</a></p>
-    <p style="margin-top: 0.75rem; opacity: 0.75;">© 2026 Dr. Felipe L. Cubas, MD. All rights reserved.</p>
+    <p><strong>Dr. Felipe L. Cubas, MD</strong> • APCPSFL • 17011 Pines Blvd, Pembroke Pines, FL 33027</p>
+    <p><a href="tel:9544048955">(954) 404-8955</a></p>
   </footer>
 
 </body>
