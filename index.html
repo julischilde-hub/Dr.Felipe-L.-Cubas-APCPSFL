@@ -5,65 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. Felipe L. Cubas | APCPSFL</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
       color: #1f2937;
-      background-color: #f8fafc;
+      background-color: #f4f7f9;
     }
+
     header {
       background: #0f4c5c;
       color: #ffffff;
-      padding: 2.5rem 1.5rem;
+      padding: 3rem 1.5rem;
       text-align: center;
     }
-    header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
-    header p { opacity: 0.9; font-size: 1.05rem; }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+
+    .header-cta {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.7rem 1.5rem;
+      background-color: #ffffff;
+      color: #0f4c5c;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .header-cta:hover {
+      background-color: #e6f0f3;
+    }
+
     main {
       max-width: 960px;
       margin: 2rem auto;
       padding: 0 1.25rem;
     }
+
     .card {
       background: #ffffff;
       border-radius: 10px;
       padding: 2rem;
       margin-bottom: 1.75rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
+
+    h2 {
+      color: #0f4c5c;
+      margin-bottom: 0.85rem;
+      font-size: 1.5rem;
+    }
+
     .profile {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.75rem;
+      gap: 2rem;
       align-items: center;
     }
+
     .profile img {
       width: 240px;
       height: 240px;
       object-fit: cover;
       border-radius: 10px;
-      background: #e2e8f0;
     }
-    .profile-text { flex: 1; min-width: 250px; }
-    h2 { color: #0f4c5c; margin-bottom: 0.75rem; }
-    .location-img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-top: 1rem;
-      background: #e2e8f0;
+
+    .profile-text {
+      flex: 1;
+      min-width: 250px;
     }
+
     .info-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .info-box a {
+      color: #0f4c5c;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .info-box a:hover {
+      text-decoration: underline;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
+
+    .photo-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
     footer {
       text-align: center;
-      padding: 1.5rem;
+      padding: 1.75rem 1rem;
       color: #64748b;
       font-size: 0.9rem;
     }
@@ -74,44 +133,50 @@
   <header>
     <h1>Dr. Felipe L. Cubas</h1>
     <p>APCPSFL</p>
+    <a class="header-cta" href="tel:9544048955">Call (954) 404-8955</a>
   </header>
 
   <main>
-    <!-- About / Doctor Section -->
+    <!-- About Dr. Cubas -->
     <section class="card profile">
-      <!-- Upload your real photo to GitHub and name it doctor.jpg -->
-      <img src="doctor.jpg" alt="Photo of Dr. Felipe L. Cubas">
+      <img src="doctor.jpg" alt="Dr. Felipe L. Cubas">
       <div class="profile-text">
         <h2>About Dr. Cubas</h2>
         <p>
-          Replace this paragraph with your preferred bio and practice information
-          for Dr. Felipe L. Cubas.
+          Welcome to the practice of Dr. Felipe L. Cubas. Replace this text
+          with your preferred bio, specialties, and background information.
         </p>
       </div>
     </section>
 
-    <!-- Location Section -->
+    <!-- Contact & Location -->
     <section class="card">
-      <h2>Our Location</h2>
+      <h2>Visit Our Office</h2>
       <div class="info-grid">
-        <div>
+        <div class="info-box">
+          <strong>Phone</strong><br>
+          <a href="tel:9544048955">(954) 404-8955</a>
+        </div>
+        <div class="info-box">
           <strong>Address</strong><br>
-          [Street Address]<br>
+          [Add Street Address]<br>
           [City, State ZIP]
         </div>
-        <div>
-          <strong>Contact</strong><br>
-          Phone: <a href="tel:9544048955">(954) 404-8955</a><br>
-          Hours: [Mon–Fri, 9:00 AM – 5:00 PM]
+        <div class="info-box">
+          <strong>Office Hours</strong><br>
+          [Mon–Fri, 9:00 AM – 5:00 PM]
         </div>
       </div>
-      <!-- Upload your real location photo to GitHub and name it office.jpg -->
-      <img class="location-img" src="office.jpg" alt="Photo of our office location">
+
+      <div class="photo-grid">
+        <img src="office.jpg" alt="Our office location">
+        <img src="ROOM.jpg" alt="Inside our office">
+      </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Dr. Felipe L. Cubas – APCPSFL
+    © 2026 Dr. Felipe L. Cubas – APCPSFL • <a href="tel:9544048955">(954) 404-8955</a>
   </footer>
 
 </body>
