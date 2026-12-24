@@ -342,9 +342,27 @@
       color: var(--muted);
     }
 
-    .cards-2x2 {
+    .about-box {
+      background: var(--card);
+      border: 1px solid #c2dcf3;
+      border-left: 4px solid var(--blue-600);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .about-box p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .about-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
@@ -366,6 +384,19 @@
     .feature-card p {
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue-700);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .split-grid {
@@ -498,7 +529,7 @@
       .lead-grid,
       .hero-banner,
       .highlights,
-      .cards-2x2,
+      .cards-grid,
       .split-grid,
       .gallery-grid,
       .map-grid {
@@ -527,6 +558,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#hours">Hours</a>
+        <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#coverage">Insurance</a>
         <a href="#office">Office</a>
@@ -544,9 +576,9 @@
           <div class="badge">APCPSFL • Pembroke Pines, FL</div>
           <h1>Dr. Felipe L. Cubas, MD</h1>
           <p>
-            Modern, organized care in Pembroke Pines—covering primary care, referrals,
-            labs and diagnostic imaging orders, B12, Mounjaro and Ozempic treatments,
-            and fair self-pay options.
+            Modern, organized care in Pembroke Pines—offering primary care, $75 televisits,
+            referrals, labs and diagnostic imaging orders, B12, Mounjaro and Ozempic
+            treatments, and anti-aging coming soon.
           </p>
           <div class="hero-btns">
             <a class="btn-primary" href="tel:9544048955">Call (954) 404-8955</a>
@@ -585,44 +617,75 @@
       </a>
       <a class="highlight-tile" href="#services">
         <span class="num">02</span>
-        <strong>B12, Mounjaro & Ozempic</strong>
-        <span>Targeted treatments & follow-ups</span>
+        <strong>$75 Televisits & Care</strong>
+        <span>B12, Mounjaro, Ozempic & more</span>
       </a>
       <a class="highlight-tile" href="#coverage">
         <span class="num">03</span>
         <strong>No-Insurance Friendly</strong>
         <span>Good self-pay prices & plans</span>
       </a>
-      <a class="highlight-tile" href="#location">
+      <a class="highlight-tile" href="#services">
         <span class="num">04</span>
-        <strong>17011 Pines Blvd</strong>
-        <span>Pembroke Pines, FL 33027</span>
+        <strong>Anti-Aging Coming Soon</strong>
+        <span>New clinic option on the way</span>
       </a>
     </div>
+
+    <!-- About Dr. Felipe L. Cubas, MD -->
+    <section id="about" class="band">
+      <div class="surface-card">
+        <div class="band-head">
+          <h2>About Dr. Felipe L. Cubas, MD</h2>
+          <p>APCPSFL • Pembroke Pines, Florida</p>
+        </div>
+        <div class="about-box">
+          <p>
+            Dr. Felipe L. Cubas, MD provides attentive, straightforward medical care at APCPSFL
+            in Pembroke Pines, focusing on clear communication, practical treatment plans, and
+            accessible care for both insured and self-pay patients.
+          </p>
+          <p>
+            Patients can visit in person at 17011 Pines Blvd or schedule a $75 televisit, with
+            primary care, referrals, lab and diagnostic imaging orders, B12, Mounjaro and Ozempic
+            treatments, and anti-aging services coming soon.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- Services & Treatments -->
     <section id="services" class="band">
       <div class="surface-card">
         <div class="band-head">
           <h2>Services & Treatments</h2>
-          <p>Core care and clinic treatments with Dr. Felipe L. Cubas, MD.</p>
+          <p>Core care, $75 televisits, clinic treatments, and anti-aging coming soon.</p>
         </div>
-        <div class="cards-2x2">
+        <div class="cards-grid">
           <div class="feature-card">
             <h3>Primary Care & Referrals</h3>
-            <p>Routine primary care appointments, evaluations, and specialist referrals coordinated around your needs.</p>
+            <p>Routine primary care visits, health evaluations, and specialist referrals coordinated around your care.</p>
           </div>
           <div class="feature-card">
             <h3>Labs & Diagnostic Imaging Orders</h3>
-            <p>Laboratory work and diagnostic imaging orders to help evaluate and guide your treatment plan.</p>
+            <p>Laboratory panels and diagnostic imaging orders to help evaluate and guide your treatment plan.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Televisits — $75</h3>
+            <p>Convenient virtual visits for $75 so you can connect with our care team from home.</p>
           </div>
           <div class="feature-card">
             <h3>B12 Offerings</h3>
-            <p>Vitamin B12 options available through our office to support wellness and energy goals.</p>
+            <p>Vitamin B12 options available through the clinic to support energy and wellness goals.</p>
           </div>
           <div class="feature-card">
             <h3>Mounjaro & Ozempic Treatments</h3>
-            <p>Supervised evaluation and treatment options featuring Mounjaro and Ozempic with ongoing guidance.</p>
+            <p>Supervised evaluation and treatment options featuring Mounjaro and Ozempic with follow-up care.</p>
+          </div>
+          <div class="feature-card">
+            <span class="status-tag">Coming Soon</span>
+            <h3>Anti-Aging</h3>
+            <p>Anti-aging care options are coming soon to our practice—call for updates.</p>
           </div>
         </div>
       </div>
@@ -639,8 +702,8 @@
           <div class="panel-box">
             <h3>No Insurance? Good Prices</h3>
             <p>
-              We are no-insurance friendly and offer good prices for patients paying out of pocket.
-              Call <a href="tel:9544048955"><strong>(954) 404-8955</strong></a> to ask about self-pay rates and appointments.
+              We are no-insurance friendly and offer good prices for self-pay visits and care,
+              including $75 televisits. Call <a href="tel:9544048955"><strong>(954) 404-8955</strong></a> for details.
             </p>
           </div>
           <div class="panel-box">
